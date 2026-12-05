@@ -614,8 +614,7 @@ async function showResults() {
 }
 function resultText() {
   let text = shareText(game.dayNumber, game.results);
-  if (!settings.shareLink)
-    text = text.replace("\nhttps://justforkate.app", "");
+  if (!settings.shareLink) text = text.replace("\nhttps://justforkate.app", "");
   if (game.mode === "practice")
     text = text.replace("OpenKrillion #", "OpenKrillion practice #");
   return text;
@@ -945,11 +944,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function viewport() {
-  const height = window.visualViewport?.height || innerHeight;
-  document.documentElement.style.setProperty("--vh", height + "px");
+  const vv = window.visualViewport;
+  const root = document.documentElement.style;
+  root.setProperty("--vh", (vv?.height || innerHeight) + "px");
+  root.setProperty("--vv-top", (vv?.offsetTop || 0) + "px");
 }
 viewport();
 window.visualViewport?.addEventListener("resize", viewport);
+window.visualViewport?.addEventListener("scroll", viewport);
 window.addEventListener("resize", viewport);
 window.render_game_to_text = () =>
   JSON.stringify({
