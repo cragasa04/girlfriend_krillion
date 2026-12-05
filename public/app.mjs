@@ -615,7 +615,7 @@ async function showResults() {
 function resultText() {
   let text = shareText(game.dayNumber, game.results);
   if (!settings.shareLink)
-    text = text.replace("\nhttps://openkrillion.com", "");
+    text = text.replace("\nhttps://justforkate.app", "");
   if (game.mode === "practice")
     text = text.replace("OpenKrillion #", "OpenKrillion practice #");
   return text;

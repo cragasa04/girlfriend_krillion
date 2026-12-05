@@ -93,7 +93,7 @@ export function homePage(lang = "en", env = {}) {
     [
       "shareLink",
       "Share link",
-      "Add an openkrillion.com link to shared results.",
+      "Add a justforkate.app link to shared results.",
     ],
   ]
     .map(

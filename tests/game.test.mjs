@@ -156,13 +156,13 @@ test("SSR SEO exposes an expandable guide, correct canonical and static language
   const html = homePage();
   assert.ok(html.includes('<h1 aria-label="Krillion Game'));
   assert.ok(html.includes('<details id="guide"'));
-  assert.ok(html.includes("https://openkrillion.com/assets/og.png"));
-  assert.ok(html.includes('rel="canonical" href="https://openkrillion.com/"'));
+  assert.ok(html.includes("https://justforkate.app/assets/og.png"));
+  assert.ok(html.includes('rel="canonical" href="https://justforkate.app/"'));
   assert.ok(html.includes('href="/zh/"'));
   assert.ok(!html.includes("?lang="));
   assert.ok(
     homePage("zh").includes(
-      'rel="canonical" href="https://openkrillion.com/zh/"',
+      'rel="canonical" href="https://justforkate.app/zh/"',
     ),
   );
   const text = html

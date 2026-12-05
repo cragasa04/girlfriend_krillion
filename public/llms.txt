@@ -2,7 +2,7 @@
 
 > An independent open-source Krillion-inspired daily trivia game. Not affiliated with the original Krillion service.
 
-Canonical: https://openkrillion.com/
+Canonical: https://justforkate.app/
 Source code (MIT): https://github.com/VulcanEon/openkrillion.com-service
 
 ## Play
@@ -13,13 +13,13 @@ Choose Begin Descent, read the category, type an answer, press Enter or Dive, co
 Daily resets at midnight America/New_York. Practice is separate. Guest settings and history have a device-local copy; random browser identifiers and completed game records are held by this service. Comparisons use this site's players only.
 
 ## Pages
-- [Play and expandable guide](https://openkrillion.com/)
-- [Chinese help and AI questions](https://openkrillion.com/?lang=zh)
-- [Privacy](https://openkrillion.com/privacy)
-- [About](https://openkrillion.com/about)
-- [Pricing](https://openkrillion.com/pricing.md)
-- [Capabilities](https://openkrillion.com/models.md)
-- [Full reference](https://openkrillion.com/llms-full.txt)
+- [Play and expandable guide](https://justforkate.app/)
+- [Chinese help and AI questions](https://justforkate.app/?lang=zh)
+- [Privacy](https://justforkate.app/privacy)
+- [About](https://justforkate.app/about)
+- [Pricing](https://justforkate.app/pricing.md)
+- [Capabilities](https://justforkate.app/models.md)
+- [Full reference](https://justforkate.app/llms-full.txt)
 - [Report a problem](https://github.com/VulcanEon/openkrillion.com-service/issues)
 
 ## Limits
