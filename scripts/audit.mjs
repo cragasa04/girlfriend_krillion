@@ -29,7 +29,9 @@ for (const dir of ["src", "public", "scripts", "tests", "docs"])
 const report = JSON.parse(await readFile("docs/build-report.json", "utf8"));
 assert.ok(report.words > 1500);
 assert.ok(report.density > 3);
-const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"));
+const config = JSON.parse(
+  (await readFile("wrangler.jsonc", "utf8")).replace(/,(\s*[}\]])/g, "$1"),
+);
 assert.ok(!config.d1_databases && !config.r2_buckets && !config.main);
 assert.ok(!config.account_id);
 console.log(

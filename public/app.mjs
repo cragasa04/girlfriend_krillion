@@ -210,7 +210,7 @@ function updateHud() {
   document.querySelectorAll("#round-dots i").forEach((dot, i) => {
     const r = results.find((r) => r.round === i);
     dot.className = r ? "done" : i === (game?.round ?? -1) ? "active" : "";
-    dot.style.setProperty("--dot-color", r ? "#ffd166" : "#26364b");
+    dot.style.setProperty("--dot-color", r ? "#ffd166" : "#b2205f");
   });
 }
 function saveRun() {
@@ -374,10 +374,10 @@ async function plunge(result, oldScore) {
   const fall = $("falling-answer"),
     ladder = $("tier-ladder");
   fall.textContent = result.answer ? `“${result.answer.toUpperCase()}”` : "";
-  fall.style.color = TIERS[result.tier]?.color || "#7d93b8";
+  fall.style.color = TIERS[result.tier]?.color || "#de4f89";
   fall.style.setProperty(
     "--chip-color",
-    TIERS[result.tier]?.color || "#7d93b8",
+    TIERS[result.tier]?.color || "#de4f89",
   );
   ladder.innerHTML = result.tier
     ? Object.entries(TIERS)
@@ -442,7 +442,7 @@ function showLanding(result, oldScore = currentScore - result.score) {
   document.body.dataset.tier = result.tier || "miss";
   document.documentElement.style.setProperty(
     "--tier",
-    tier?.color || "#7d93b8",
+    tier?.color || "#de4f89",
   );
   const icon = $("land-icon");
   icon.hidden = !tier;
@@ -590,7 +590,7 @@ async function showResults() {
     stats = historyStats();
   document.documentElement.style.setProperty("--tier", TIERS[band.tier].color);
   $("results").innerHTML =
-    `<header class="result-header"><span class="result-brand">OPENKRILLION</span><span>${game.mode === "practice" ? "Practice · " : ""}Dive #${game.dayNumber} complete</span></header><div class="result-score"><strong>${currentScore}</strong><span>-${(currentScore * 10).toLocaleString("en-US")}m</span></div><div class="distribution" id="distribution"><p>Sounding this ocean’s depths…</p></div><p class="rule">DIVE LOG · DEEPER = RARER</p>${chart(game.results)}<p class="rule">THE BEARING</p><ul class="band-list">${BANDS.map((b) => `<li class="${b === band ? "current" : ""}">${tierImage(b.tier)}<span class="band-range" style="color:${TIERS[b.tier].color}">${b.min}${b.min === 450 ? "+" : "–" + b.max}</span><span>${b.name}. ${b.text}</span></li>`).join("")}</ul><div class="share-actions"><button class="quiet" id="copy-result">Copy result</button>${navigator.share ? '<button class="quiet" id="native-share">Share…</button>' : ""}</div><div class="actions"><button class="quiet" data-action="practice">KEEP DIVING ∞</button><button class="quiet" data-action="logbook">LOGBOOK ⟲</button><button class="quiet" data-action="guide">GUIDE & DOCS →</button></div><p class="rule">THE CATCH · TAP A ROUND FOR EVERY ANSWER</p><ul class="answer-review">${game.results.map((r, i) => `<li><button class="review-toggle" aria-expanded="false" data-review="${i}" style="--dot-color:${TIERS[r.tier]?.color || "#43556b"}"><span class="review-number">${i + 1}</span><i class="review-dot">${tierImage(r.tier)}</i><span class="review-question">${escape(game.prompts[i].text)}<small>${escape(r.answer || "—")}</small></span><span class="review-points">${r.score}</span><span class="review-sign">+</span></button><div class="review-expanded" hidden></div></li>`).join("")}</ul><p class="rule">LOGBOOK</p><p class="logbook-line">streak ${stats.current} · played ${stats.played} · avg ${stats.average} · best ${stats.best}</p><p class="reset-countdown" id="reset-countdown"></p><form class="suggestion" id="suggestion-form"><label for="suggestion">got an idea for a question? tell us what to ask</label><div><input id="suggestion" placeholder="name a type of cloud…" maxlength="1000"><button class="quiet" type="submit">submit</button></div><p class="muted" id="suggestion-status"></p></form><div><p class="muted">how was that dive? 1 = meh · 5 = great</p><div class="rating" role="group" aria-label="Rate your dive">${[1, 2, 3, 4, 5].map((n) => `<button data-rating="${n}" aria-pressed="false" aria-label="${n} out of 5">${n}</button>`).join("")}</div><p class="muted" id="rating-status"></p></div><footer class="original-footer result-footer"><p>one in a krillion. Open source. Open ocean.</p><nav><a href="https://github.com/VulcanEon/openkrillion.com-service" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/VulcanEon/openkrillion.com-service/issues" target="_blank" rel="noopener noreferrer">Report a bug</a><a href="/privacy">Privacy</a><a href="/about">About</a><button class="text-button" data-action="guide">AI & Agent Docs</button></nav><p class="independent">Independent Krillion-inspired game. Not affiliated with krillion.io.</p></footer>`;
+    `<header class="result-header"><span class="result-brand">OPENKRILLION</span><span>${game.mode === "practice" ? "Practice · " : ""}Dive #${game.dayNumber} complete</span></header><div class="result-score"><strong>${currentScore}</strong><span>-${(currentScore * 10).toLocaleString("en-US")}m</span></div><div class="distribution" id="distribution"><p>Sounding this ocean’s depths…</p></div><p class="rule">DIVE LOG · DEEPER = RARER</p>${chart(game.results)}<p class="rule">THE BEARING</p><ul class="band-list">${BANDS.map((b) => `<li class="${b === band ? "current" : ""}">${tierImage(b.tier)}<span class="band-range" style="color:${TIERS[b.tier].color}">${b.min}${b.min === 450 ? "+" : "–" + b.max}</span><span>${b.name}. ${b.text}</span></li>`).join("")}</ul><div class="share-actions"><button class="quiet" id="copy-result">Copy result</button>${navigator.share ? '<button class="quiet" id="native-share">Share…</button>' : ""}</div><div class="actions"><button class="quiet" data-action="practice">KEEP DIVING ∞</button><button class="quiet" data-action="logbook">LOGBOOK ⟲</button><button class="quiet" data-action="guide">GUIDE & DOCS →</button></div><p class="rule">THE CATCH · TAP A ROUND FOR EVERY ANSWER</p><ul class="answer-review">${game.results.map((r, i) => `<li><button class="review-toggle" aria-expanded="false" data-review="${i}" style="--dot-color:${TIERS[r.tier]?.color || "#b22561"}"><span class="review-number">${i + 1}</span><i class="review-dot">${tierImage(r.tier)}</i><span class="review-question">${escape(game.prompts[i].text)}<small>${escape(r.answer || "—")}</small></span><span class="review-points">${r.score}</span><span class="review-sign">+</span></button><div class="review-expanded" hidden></div></li>`).join("")}</ul><p class="rule">LOGBOOK</p><p class="logbook-line">streak ${stats.current} · played ${stats.played} · avg ${stats.average} · best ${stats.best}</p><p class="reset-countdown" id="reset-countdown"></p><form class="suggestion" id="suggestion-form"><label for="suggestion">got an idea for a question? tell us what to ask</label><div><input id="suggestion" placeholder="name a type of cloud…" maxlength="1000"><button class="quiet" type="submit">submit</button></div><p class="muted" id="suggestion-status"></p></form><div><p class="muted">how was that dive? 1 = meh · 5 = great</p><div class="rating" role="group" aria-label="Rate your dive">${[1, 2, 3, 4, 5].map((n) => `<button data-rating="${n}" aria-pressed="false" aria-label="${n} out of 5">${n}</button>`).join("")}</div><p class="muted" id="rating-status"></p></div><footer class="original-footer result-footer"><p>one in a krillion. Open source. Open ocean.</p><nav><a href="https://github.com/VulcanEon/openkrillion.com-service" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/VulcanEon/openkrillion.com-service/issues" target="_blank" rel="noopener noreferrer">Report a bug</a><a href="/privacy">Privacy</a><a href="/about">About</a><button class="text-button" data-action="guide">AI & Agent Docs</button></nav><p class="independent">Independent Krillion-inspired game. Not affiliated with krillion.io.</p></footer>`;
   $("results").scrollTop = 0;
   updateHud();
   if (!read("ok:completed-event:" + game.runId, false)) {
